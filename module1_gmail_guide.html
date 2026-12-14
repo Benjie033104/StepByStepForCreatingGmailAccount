@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creating and Securing a Gmail Account — Beginner's Visual Guide</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --red: #dc2626;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --border: #dbe4f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      padding: 28px 16px 64px;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a73e8, #0f4c9c);
+      color: #fff;
+      padding: 30px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(26, 115, 232, 0.22);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    ol.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+    ol.clean li {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .examples { grid-template-columns: 1fr; }
+    }
+    .box-good {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .box-bad {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .tip {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-soft);
+      color: #0f172a;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .shot-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(26, 115, 232, 0.14);
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+    .shot-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .shot-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .shot-hint {
+      margin-top: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    /* Interactive Step-by-Step Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .lb-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .lb-close {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lb-close:hover { background: #cbd5e1; }
+    .lb-img-wrap {
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      max-height: 62vh;
+      max-width: 100%;
+      width: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .lb-body {
+      padding: 14px 18px 16px;
+    }
+    .lb-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .lb-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .lb-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .lb-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; }
+      .shot-card { break-inside: avoid; }
+      .shot-hint, .lightbox { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="badge">Digital Basics &bull; Step-by-Step User Guide</div>
+      <h1>Creating &amp; Securing a Gmail Account</h1>
+      <p>Clear, beginner-friendly instructions with annotated screenshots, practical examples, account protection steps, and troubleshooting tips.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Overview</h2>
+      <p style="margin-bottom:0;">
+        <strong>Gmail</strong> works as both your personal <strong>email inbox</strong> (for school, work, and official notifications)
+        and your <strong>Google Account login</strong> for tools such as Google Drive, Google Docs, and Google Sheets.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Step-by-Step Guide: Creating Your Gmail Account</h2>
+      <p style="margin-top:0;font-size:14.5px;">Follow the highlighted red boxes and arrows in each step below. <strong>Click any screenshot</strong> to open it larger and step through the full sequence.</p>
+      <div class="shot-grid">
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/01_annotated.jpg" alt="Step 1: Type gmail.com and tap go" />
+          <div class="shot-title">Step 1: Open Chrome &amp; Go to Gmail</div>
+          <p class="shot-desc">Open Chrome, type <code>gmail.com</code> in the top address bar, and tap <strong>go</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/02_annotated.jpg" alt="Step 2: Tap Use another account" />
+          <div class="shot-title">Step 2: Choose Another Account</div>
+          <p class="shot-desc">If existing accounts are listed, tap <strong>Use another account</strong> at the bottom.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/03_annotated.jpg" alt="Step 3: Tap Add account" />
+          <div class="shot-title">Step 3: Tap Add Account</div>
+          <p class="shot-desc">When the account picker sheet appears, tap <strong>Add account...</strong> near the bottom.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/04_annotated.jpg" alt="Step 4: Tap Create account" />
+          <div class="shot-title">Step 4: Start Sign-Up</div>
+          <p class="shot-desc">On the Sign in page, tap <strong>Create account</strong> on the middle-left.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/05_annotated.jpg" alt="Step 5: Pick For my personal use" />
+          <div class="shot-title">Step 5: Select Account Type</div>
+          <p class="shot-desc">From the pop-up menu, select <strong>For my personal use</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/06_annotated.jpg" alt="Step 6: Enter First and Last name" />
+          <div class="shot-title">Step 6: Enter Your Name</div>
+          <p class="shot-desc">Enter your <strong>First name</strong> and <strong>Last name (optional)</strong>, then tap <strong>Next</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/07_annotated.jpg" alt="Step 7: Enter Birthday and Gender" />
+          <div class="shot-title">Step 7: Birthday &amp; Gender</div>
+          <p class="shot-desc">Select your birth Month, Day, and full 4-digit Year (e.g., <code>2000</code>), choose Gender, and tap <strong>Next</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/08_annotated.jpg" alt="Step 8: Choose Gmail address" />
+          <div class="shot-title">Step 8: Choose Your Username</div>
+          <p class="shot-desc">Select one of the suggested addresses or tap <strong>Create your own Gmail address</strong>, then tap <strong>Next</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/09_annotated.jpg" alt="Step 9: Create strong password" />
+          <div class="shot-title">Step 9: Create a Strong Password</div>
+          <p class="shot-desc">Enter a strong passphrase (use <strong>Show password</strong> briefly to verify spelling), then tap <strong>Next</strong>. <em>(Some devices may prompt for an SMS verification code here.)</em></p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/10_annotated.jpg" alt="Step 10: Scroll down Privacy and Terms" />
+          <div class="shot-title">Step 10: Review Terms</div>
+          <p class="shot-desc">Read Google's <strong>Privacy and Terms</strong> and scroll down to the bottom.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/11_annotated.jpg" alt="Step 11: Tap I agree" />
+          <div class="shot-title">Step 11: Confirm Agreement</div>
+          <p class="shot-desc">Tap <strong>I agree</strong> in the bottom-right corner to finalize your new account.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/12_annotated.jpg" alt="Step 12: Select your new Gmail account" />
+          <div class="shot-title">Step 12: Select Your New Account</div>
+          <p class="shot-desc">Return to the account list and tap the new Gmail address you just created.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/13_annotated.jpg" alt="Step 13: Re-enter password to sign in" />
+          <div class="shot-title">Step 13: Sign In Once to Verify</div>
+          <p class="shot-desc">Type your new password to confirm ownership, then tap <strong>Next</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_iphoneXR/14_annotated.jpg" alt="Step 14: New Gmail Inbox open" />
+          <div class="shot-title">Step 14: Access Your Inbox</div>
+          <p class="shot-desc">Your new <strong>Inbox</strong> is now active with Google's welcome message. Tap the red compose button anytime to send an email.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Securing Your Gmail Account</h2>
+      <ol class="clean">
+        <li><strong>Open Account Security:</strong> Visit <code>myaccount.google.com/security</code> (or tap your profile icon in the top-right corner &rarr; <strong>Manage your Google Account</strong> &rarr; <strong>Security</strong>).</li>
+        <li><strong>Enable 2-Step Verification:</strong> Under <em>How you sign in to Google</em>, select <strong>2-Step Verification</strong> &rarr; <strong>Get Started</strong>, verify your phone number, and select <strong>Turn On</strong>. This adds a second confirmation layer even if someone learns your password.</li>
+        <li><strong>Add Recovery Information:</strong> Scroll to <em>Ways we can verify it's you</em> and save both a <strong>Recovery phone</strong> and a trusted <strong>Recovery email</strong> so you can regain access if you ever forget your password or change devices.</li>
+        <li><strong>Store Emergency Backup Codes:</strong> Inside <strong>2-Step Verification</strong>, open <strong>Backup codes</strong> and keep the 10 one-time emergency codes written down in a secure private location.</li>
+      </ol>
+      <div class="tip">
+        <strong>Security Reminder:</strong> Legitimate support teams, banks, and service providers will <strong>never</strong> ask you to share your password or 6-digit SMS verification code. Always verify sender addresses before clicking urgent links.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Troubleshooting &amp; Common Questions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Recommended Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>"That username is taken"</strong></td>
+            <td>Add a period, middle initial, or year (for example, <code>juan.c.santos26</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Verification SMS code did not arrive</strong></td>
+            <td>Confirm the country code (such as <code>+63</code>), wait 60 seconds, briefly toggle Airplane Mode, or choose <strong>Call instead</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>"Verify some info before creating an account" (QR Code)</strong></td>
+            <td>Scan the QR code with your phone camera (or open the <code>g.co/verify/...</code> link on your phone), ensure your SIM has standard SMS credit if asked to send a verification message, turn off VPNs, or complete sign-up directly on a phone using mobile data.</td>
+          </tr>
+          <tr>
+            <td><strong>Passwords do not match</strong></td>
+            <td>Select <strong>Show password</strong> briefly to check for accidental capitalization or typos, then uncheck it before continuing.</td>
+          </tr>
+          <tr>
+            <td><strong>Sign-in prompt asks to continue via <code>google.com</code></strong></td>
+            <td>On Apple devices, tapping <strong>Continue</strong> on the system prompt safely opens Google's official sign-in page.</td>
+          </tr>
+          <tr>
+            <td><strong>Locked out or changed phone number</strong></td>
+            <td>Open <code>accounts.google.com/signin/recovery</code> and choose <strong>Try another way</strong> to verify via your recovery email or saved backup code.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-panel">
+      <div class="lb-top">
+        <span id="lbCounter" class="lb-counter">Step 1 of 14</span>
+        <button id="lbClose" class="lb-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lb-body">
+        <h3 id="lbTitle" class="lb-title"></h3>
+        <p id="lbDesc" class="lb-desc"></p>
+        <div class="lb-nav">
+          <button id="lbPrev" class="lb-btn" type="button">&larr; Previous Step</button>
+          <button id="lbNext" class="lb-btn primary" type="button">Next Step &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.shot-card'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbDesc = document.getElementById('lbDesc');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      const lbClose = document.getElementById('lbClose');
+      let current = 0;
+
+      cards.forEach((card, idx) => {
+        const hint = document.createElement('div');
+        hint.className = 'shot-hint';
+        hint.textContent = 'Click to view larger';
+        card.appendChild(hint);
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('click', () => openAt(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAt(idx);
+          }
+        });
+      });
+
+      function openAt(idx) {
+        current = Math.max(0, Math.min(cards.length - 1, idx));
+        const card = cards[current];
+        const img = card.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = card.querySelector('.shot-title').textContent;
+        lbDesc.innerHTML = card.querySelector('.shot-desc').innerHTML;
+        lbCounter.textContent = 'Step ' + (current + 1) + ' of ' + cards.length;
+        lbPrev.disabled = current === 0;
+        lbNext.disabled = current === cards.length - 1;
+        lb.classList.add('open');
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+      }
+
+      lbPrev.addEventListener('click', () => openAt(current - 1));
+      lbNext.addEventListener('click', () => openAt(current + 1));
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft' && current > 0) openAt(current - 1);
+        if (e.key === 'ArrowRight' && current < cards.length - 1) openAt(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
