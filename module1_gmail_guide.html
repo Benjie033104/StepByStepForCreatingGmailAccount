@@ -133,6 +133,56 @@
       gap: 16px;
       margin-top: 14px;
     }
+    .shot-grid.shot-grid-wide {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .platform-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .platform-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .platform-tab:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .platform-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.24);
+    }
+    .tab-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .platform-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .platform-panel {
+      display: none;
+    }
+    .platform-panel.active {
+      display: block;
+    }
     .shot-card {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -198,6 +248,10 @@
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: max-width 0.15s ease;
+    }
+    .lb-panel.landscape {
+      max-width: min(92vw, 880px);
     }
     .lb-top {
       display: flex;
@@ -307,8 +361,119 @@
 
     <div class="card">
       <h2>2. Step-by-Step Guide: Creating Your Gmail Account</h2>
-      <p style="margin-top:0;font-size:14.5px;">Follow the highlighted red boxes and arrows in each step below. <strong>Click any screenshot</strong> to open it larger and step through the full sequence.</p>
-      <div class="shot-grid">
+      <p style="margin-top:0;font-size:14.5px;">Choose your device below and follow the highlighted red boxes and arrows in each step. <strong>Click any screenshot</strong> to open it larger and step through the full sequence.</p>
+
+      <div class="platform-tabs" role="tablist" aria-label="Choose device guide">
+        <button class="platform-tab active" type="button" role="tab" aria-selected="true" data-platform="windows">
+          Windows (Google Chrome) <span class="tab-count">19 steps</span>
+        </button>
+        <button class="platform-tab" type="button" role="tab" aria-selected="false" data-platform="iphone">
+          iPhone (Mobile) <span class="tab-count">14 steps</span>
+        </button>
+      </div>
+
+      <div id="panel-windows" class="platform-panel active" role="tabpanel">
+        <div class="shot-grid shot-grid-wide">
+          <div class="shot-card">
+            <img src="annotated_windows/01_annotated.jpg" alt="Step 1: Open Chrome and search gmail.com" />
+            <div class="shot-title">Step 1: Open Chrome &amp; Search Gmail</div>
+            <p class="shot-desc">Open Google Chrome, type <code>gmail.com</code> in the address bar, and click <strong>Gmail - gmail.com</strong> (or press <strong>Enter</strong>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/02_annotated.jpg" alt="Step 2: Click Use another account" />
+            <div class="shot-title">Step 2: Choose Another Account</div>
+            <p class="shot-desc">If existing accounts appear on the screen, click <strong>Use another account</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/03_annotated.jpg" alt="Step 3: Click Create account" />
+            <div class="shot-title">Step 3: Click Create Account</div>
+            <p class="shot-desc">On the Sign in page, click <strong>Create account</strong> near the bottom-right.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/04_annotated.jpg" alt="Step 4: Click For my personal use" />
+            <div class="shot-title">Step 4: Select Account Type</div>
+            <p class="shot-desc">From the pop-up menu, click <strong>For my personal use</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/05_annotated.jpg" alt="Step 5: Enter your Name and click Next" />
+            <div class="shot-title">Step 5: Enter Your Name</div>
+            <p class="shot-desc">Input your <strong>First name</strong> and <strong>Last name (optional)</strong>, then click <strong>Next</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/06_annotated.jpg" alt="Step 6: Enter Birthday and Gender and click Next" />
+            <div class="shot-title">Step 6: Enter Birthday &amp; Gender</div>
+            <p class="shot-desc">Input your birth <strong>Month</strong>, <strong>Day</strong>, and <strong>Year</strong>, select your <strong>Gender</strong>, and click <strong>Next</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/07_annotated.jpg" alt="Step 7: Choose or create your email address" />
+            <div class="shot-title">Step 7: Choose Your Email Address</div>
+            <p class="shot-desc">Select a suggested address or click <strong>Create your own Gmail address</strong>, then click <strong>Next</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/08_annotated.jpg" alt="Step 8: Create your password and click Next" />
+            <div class="shot-title">Step 8: Create Your Password</div>
+            <p class="shot-desc">Type a strong password in both <strong>Password</strong> and <strong>Confirm</strong> (tick <strong>Show password</strong> briefly to verify spelling), then click <strong>Next</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/09_annotated.jpg" alt="Step 9: Scan QR code or open link on your phone" />
+            <div class="shot-title">Step 9: Scan QR or Type Link on Phone</div>
+            <p class="shot-desc">Scan the <strong>QR code</strong> with your phone camera, or type the <code>g.co/verify/...</code> link into Chrome on your mobile phone and follow the prompts.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/10_annotated.jpg" alt="Step 10: Wait for verification" />
+            <div class="shot-title">Step 10: Wait for Verification</div>
+            <p class="shot-desc">Keep this tab open on Windows while completing verification on your phone—it advances automatically once confirmed.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/11_annotated.jpg" alt="Step 11: Add recovery email or click Skip" />
+            <div class="shot-title">Step 11: Recovery Email (Optional)</div>
+            <p class="shot-desc">Enter a backup email and click <strong>Next</strong>, or click <strong>Skip</strong> if you do not have an existing Gmail account yet.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/12_annotated.jpg" alt="Step 12: Review your account info and click Next" />
+            <div class="shot-title">Step 12: Review Your Account Info</div>
+            <p class="shot-desc">Your account is created! Review your name and new Gmail address, then click <strong>Next</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/13_annotated.jpg" alt="Step 13: Read Privacy and Terms and scroll down" />
+            <div class="shot-title">Step 13: Scroll Down Privacy &amp; Terms</div>
+            <p class="shot-desc">Read Google's <strong>Privacy and Terms</strong> and scroll all the way down to the bottom.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/14_annotated.jpg" alt="Step 14: Click I agree" />
+            <div class="shot-title">Step 14: Click I Agree</div>
+            <p class="shot-desc">Click <strong>I agree</strong> in the bottom-right corner to finalize setup.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/15_annotated.jpg" alt="Step 15: Choose Not now or Continue on selfie screen" />
+            <div class="shot-title">Step 15: Selfie Option (Not Now / Continue)</div>
+            <p class="shot-desc">Click <strong>Not now</strong> if you prefer not to record a selfie video, or click <strong>Continue</strong> if you want to set it up.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/16_annotated.jpg" alt="Step 16: Click Yes I am in for Chrome sync" />
+            <div class="shot-title">Step 16: Click &ldquo;Yes, I'm in&rdquo;</div>
+            <p class="shot-desc">On the Chrome prompt, click <strong>Yes, I'm in</strong> to keep your account signed in on Chrome (or <strong>No thanks</strong> to skip).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/17_annotated.jpg" alt="Step 17: See your signed-in account in Chrome" />
+            <div class="shot-title">Step 17: Account Signed In</div>
+            <p class="shot-desc">You can now see your new Google Account active in the top-right corner of Chrome.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/18_annotated.jpg" alt="Step 18: Search gmail.com again" />
+            <div class="shot-title">Step 18: Search Gmail Again</div>
+            <p class="shot-desc">Open a new tab, type <code>gmail.com</code> in the address bar, and click your <strong>Inbox</strong> result.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_windows/19_annotated.jpg" alt="Step 19: View your Gmail Inbox" />
+            <div class="shot-title">Step 19: Access Your Gmail Inbox</div>
+            <p class="shot-desc">Your new Gmail <strong>Inbox</strong> is now open and ready! Click <strong>Compose</strong> anytime to write and send an email.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-iphone" class="platform-panel" role="tabpanel">
+        <div class="shot-grid">
         <div class="shot-card">
           <img src="annotated_iphoneXR/01_annotated.jpg" alt="Step 1: Type gmail.com and tap go" />
           <div class="shot-title">Step 1: Open Chrome &amp; Go to Gmail</div>
@@ -379,6 +544,7 @@
           <div class="shot-title">Step 14: Access Your Inbox</div>
           <p class="shot-desc">Your new <strong>Inbox</strong> is now active with Google's welcome message. Tap the red compose button anytime to send an email.</p>
         </div>
+      </div>
       </div>
     </div>
 
@@ -457,8 +623,13 @@
 
   <script>
     (function () {
-      const cards = Array.from(document.querySelectorAll('.shot-card'));
+      const tabs = Array.from(document.querySelectorAll('.platform-tab'));
+      const panels = {
+        windows: document.getElementById('panel-windows'),
+        iphone: document.getElementById('panel-iphone'),
+      };
       const lb = document.getElementById('lightbox');
+      const lbPanel = lb.querySelector('.lb-panel');
       const lbImg = document.getElementById('lbImg');
       const lbTitle = document.getElementById('lbTitle');
       const lbDesc = document.getElementById('lbDesc');
@@ -466,34 +637,59 @@
       const lbPrev = document.getElementById('lbPrev');
       const lbNext = document.getElementById('lbNext');
       const lbClose = document.getElementById('lbClose');
+      let activeCards = [];
       let current = 0;
 
-      cards.forEach((card, idx) => {
-        const hint = document.createElement('div');
-        hint.className = 'shot-hint';
-        hint.textContent = 'Click to view larger';
-        card.appendChild(hint);
-        card.setAttribute('tabindex', '0');
-        card.addEventListener('click', () => openAt(idx));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openAt(idx);
-          }
+      function setPlatform(name) {
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.platform === name;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        Object.keys(panels).forEach((key) => {
+          panels[key].classList.toggle('active', key === name);
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => setPlatform(tab.dataset.platform));
+      });
+
+      Object.values(panels).forEach((panel) => {
+        const panelCards = Array.from(panel.querySelectorAll('.shot-card'));
+        panelCards.forEach((card, idx) => {
+          const hint = document.createElement('div');
+          hint.className = 'shot-hint';
+          hint.textContent = 'Click to view larger';
+          card.appendChild(hint);
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', () => openFromPanel(panelCards, idx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFromPanel(panelCards, idx);
+            }
+          });
         });
       });
 
+      function openFromPanel(panelCards, idx) {
+        activeCards = panelCards;
+        openAt(idx);
+      }
+
       function openAt(idx) {
-        current = Math.max(0, Math.min(cards.length - 1, idx));
-        const card = cards[current];
+        current = Math.max(0, Math.min(activeCards.length - 1, idx));
+        const card = activeCards[current];
         const img = card.querySelector('img');
+        lbPanel.classList.toggle('landscape', card.closest('#panel-windows') !== null);
         lbImg.src = img.src;
         lbImg.alt = img.alt;
         lbTitle.textContent = card.querySelector('.shot-title').textContent;
         lbDesc.innerHTML = card.querySelector('.shot-desc').innerHTML;
-        lbCounter.textContent = 'Step ' + (current + 1) + ' of ' + cards.length;
+        lbCounter.textContent = 'Step ' + (current + 1) + ' of ' + activeCards.length;
         lbPrev.disabled = current === 0;
-        lbNext.disabled = current === cards.length - 1;
+        lbNext.disabled = current === activeCards.length - 1;
         lb.classList.add('open');
       }
 
@@ -511,7 +707,7 @@
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLb();
         if (e.key === 'ArrowLeft' && current > 0) openAt(current - 1);
-        if (e.key === 'ArrowRight' && current < cards.length - 1) openAt(current + 1);
+        if (e.key === 'ArrowRight' && current < activeCards.length - 1) openAt(current + 1);
       });
     })();
   </script>

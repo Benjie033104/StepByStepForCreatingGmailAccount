@@ -55,10 +55,18 @@ def draw_arrow(
     draw.polygon([(x1, y1), p1, p2], fill=RED)
 
 
-def draw_badge(draw: ImageDraw.ImageDraw, step_num: int, label: str, font_b: ImageFont.ImageFont) -> None:
+def draw_badge(
+    draw: ImageDraw.ImageDraw,
+    step_num: int,
+    label: str,
+    font_b: ImageFont.ImageFont,
+    pos: tuple[int, int] = (22, 56),
+    height: int = 42,
+) -> None:
     pill = f"Step {step_num}: {label}"
     tw = font_b.getlength(pill)
-    bx0, by0, bx1, by1 = 22, 56, int(22 + tw + 36), 98
+    bx0, by0 = pos
+    bx1, by1 = int(bx0 + tw + 36), by0 + height
     draw.rounded_rectangle((bx0, by0, bx1, by1), radius=20, fill=RED, outline=WHITE, width=3)
     draw.text(((bx0 + bx1) / 2, (by0 + by1) / 2), pill, font=font_b, fill=WHITE, anchor="mm")
 
