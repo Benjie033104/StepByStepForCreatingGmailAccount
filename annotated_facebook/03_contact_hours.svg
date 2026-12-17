@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="Segoe UI, system-ui, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef2323"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <!-- Browser Window -->
+  <rect x="0" y="0" width="800" height="460" rx="12" fill="#f0f2f5" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Top Browser Chrome Bar -->
+  <rect x="0" y="0" width="800" height="38" rx="12" fill="#e4e6eb"/>
+  <rect x="0" y="22" width="800" height="16" fill="#e4e6eb"/>
+  <circle cx="20" cy="19" r="5.5" fill="#ef4444"/>
+  <circle cx="38" cy="19" r="5.5" fill="#f59e0b"/>
+  <circle cx="56" cy="19" r="5.5" fill="#22c55e"/>
+  <rect x="82" y="7" width="560" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="100" y="23" font-size="11.5" fill="#334155">facebook.com/pages/create</text>
+  <!-- Facebook Top Nav -->
+  <rect x="0" y="38" width="800" height="44" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="800" y2="82" stroke="#dce0e6"/>
+  <circle cx="30" cy="60" r="15" fill="#1877f2"/>
+  <text x="30" y="66" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">f</text>
+  <rect x="54" y="47" width="160" height="26" rx="13" fill="#f0f2f5"/>
+  <text x="72" y="64" font-size="11.5" fill="#65676b">Search Facebook</text>
+  <circle cx="726" cy="60" r="13" fill="#e4e6eb"/>
+  <text x="726" y="64" font-size="12" font-weight="700" fill="#050505" text-anchor="middle">&#8943;</text>
+  <circle cx="766" cy="60" r="14" fill="#1877f2"/>
+  <text x="766" y="64.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">J</text>
+  
+  <!-- Left Creation Form Panel -->
+  <rect x="0" y="82" width="278" height="378" fill="#ffffff"/>
+  <line x1="278" y1="82" x2="278" y2="460" stroke="#dce0e6"/>
+  <text x="18" y="106" font-size="11" font-weight="600" fill="#65676b">Pages &#8250; Create a Page</text>
+  <text x="18" y="128" font-size="16" font-weight="700" fill="#050505">Finish setting up</text>
+  <rect x="12" y="90" width="188" height="46" rx="8" fill="none" stroke="#ef2323" stroke-width="2.5"/>
+  
+  <text x="18" y="148" font-size="11.5" font-weight="700" fill="#334155">Contact &amp; Location (Optional)</text>
+  <rect x="18" y="158" width="242" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="28" y="179" font-size="11.5" fill="#475569">Website (if you have one)</text>
+  <rect x="18" y="198" width="242" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="28" y="219" font-size="11.5" fill="#475569">Phone number (+63...)</text>
+  <rect x="18" y="238" width="242" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="28" y="259" font-size="11.5" fill="#475569">Business email address</text>
+  <rect x="18" y="278" width="242" height="40" rx="6" fill="#f0f2f5" stroke="#cbd5e1"/>
+  <text x="28" y="302" font-size="11.5" font-weight="600" fill="#050505">Hours: Open at selected hours</text>
+  <rect x="18" y="348" width="242" height="36" rx="8" fill="#1877f2"/>
+  <text x="139" y="371" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Next</text>
+  <!-- Red Highlights -->
+  <rect x="14" y="154" width="250" height="168" rx="8" fill="#ef2323" fill-opacity="0.10" stroke="#ef2323" stroke-width="2.5"/>
+  <rect x="14" y="344" width="250" height="44" rx="8" fill="#ef2323" fill-opacity="0.14" stroke="#ef2323" stroke-width="3"/>
+  <line x1="330" y1="366" x2="270" y2="366" stroke="#ef2323" stroke-width="3.5" marker-end="url(#arrow)"/>
+
+  <!-- Right Live Preview Card -->
+  <rect x="304" y="98" width="472" height="332" rx="12" fill="#ffffff" stroke="#dce0e6" filter="url(#shadow)"/>
+  <text x="322" y="120" font-size="11.5" font-weight="700" fill="#65676b">Desktop preview</text>
+  <rect x="322" y="130" width="436" height="120" rx="8" fill="#e4e6eb"/>
+  <circle cx="372" cy="246" r="34" fill="#ffffff" stroke="#dce0e6" stroke-width="3"/>
+  <circle cx="372" cy="246" r="28" fill="#dbeafe"/>
+  <text x="418" y="272" font-size="17" font-weight="700" fill="#050505">Sunrise Bakery PH</text>
+  <text x="418" y="292" font-size="12" fill="#65676b">Bakery</text>
+  <line x1="322" y1="312" x2="758" y2="312" stroke="#e4e6eb"/>
+  <text x="332" y="334" font-size="12" font-weight="600" fill="#1877f2">Posts</text>
+  <text x="384" y="334" font-size="12" fill="#65676b">About</text>
+  <text x="436" y="334" font-size="12" fill="#65676b">Photos</text>
+  <text x="494" y="334" font-size="12" fill="#65676b">Videos</text>
+
+  <!-- Step Badge -->
+  <rect x="16" y="414" width="364" height="32" rx="16" fill="#ef2323" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="197.8" y="435" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Step 3: Add Contact, Location &amp; Hours</text>
+</svg>

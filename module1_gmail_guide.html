@@ -26,11 +26,40 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.58;
-      padding: 28px 16px 64px;
+      padding: 20px 16px 64px;
     }
     .page {
       max-width: 960px;
       margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .nav-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
     }
     .hero {
       background: linear-gradient(135deg, #1a73e8, #0f4c9c);
@@ -339,12 +368,17 @@
       body { background: #fff; padding: 0; }
       .card { box-shadow: none; }
       .shot-card { break-inside: avoid; }
-      .shot-hint, .lightbox { display: none !important; }
+      .top-nav, .shot-hint, .lightbox { display: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="page">
+    <nav class="top-nav" aria-label="Guide navigation">
+      <a class="nav-pill active" href="index.html">1. Creating &amp; Securing Gmail</a>
+      <a class="nav-pill" href="google_drive_guide.html">2. Google Drive &amp; Workspace Tools</a>
+      <a class="nav-pill" href="facebook_page_guide.html">3. Setting Up a Facebook Page</a>
+    </nav>
     <div class="hero">
       <div class="badge">Digital Basics &bull; Step-by-Step User Guide</div>
       <h1>Creating &amp; Securing a Gmail Account</h1>

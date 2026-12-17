@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Drive &amp; Basic Google Workspace Tools — Beginner's Visual Guide</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --red: #dc2626;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --border: #dbe4f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      padding: 20px 16px 64px;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .nav-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a73e8, #0f4c9c);
+      color: #fff;
+      padding: 30px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(26, 115, 232, 0.22);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    ol.clean, ul.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+    ol.clean li, ul.clean li {
+      margin-bottom: 9px;
+      font-size: 14.5px;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .examples { grid-template-columns: 1fr; }
+    }
+    .box-good {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .box-bad {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .folder-tree {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin-top: 12px;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+    .tip {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-soft);
+      color: #0f172a;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .topic-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .topic-tab:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .topic-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.24);
+    }
+    .tab-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .topic-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .topic-panel {
+      display: none;
+    }
+    .topic-panel.active {
+      display: block;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .shot-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(26, 115, 232, 0.14);
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      background: #fff;
+    }
+    .shot-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .shot-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .shot-hint {
+      margin-top: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    /* Interactive Step-by-Step Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: min(92vw, 880px);
+      width: 100%;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .lb-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .lb-close {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lb-close:hover { background: #cbd5e1; }
+    .lb-img-wrap {
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      max-height: 62vh;
+      max-width: 100%;
+      width: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .lb-body {
+      padding: 14px 18px 16px;
+    }
+    .lb-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .lb-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .lb-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .lb-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-nav, .topic-tabs, .shot-hint, .lightbox { display: none !important; }
+      .topic-panel { display: block !important; margin-bottom: 18px; }
+      .card { box-shadow: none; }
+      .shot-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="Guide navigation">
+      <a class="nav-pill" href="index.html">1. Creating &amp; Securing Gmail</a>
+      <a class="nav-pill active" href="google_drive_guide.html">2. Google Drive &amp; Workspace Tools</a>
+      <a class="nav-pill" href="facebook_page_guide.html">3. Setting Up a Facebook Page</a>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">Digital Basics &bull; Step-by-Step User Guide</div>
+      <h1>Google Drive &amp; Basic Google Workspace Tools</h1>
+      <p>Organize your cloud files and folders in Google Drive, then create, edit, and collaborate on documents, spreadsheets, slides, and online meetings—all in one place.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Overview</h2>
+      <p style="margin-top:0;">
+        With one Gmail account, <strong>Google Drive</strong> and <strong>Google Workspace</strong> work together seamlessly inside your browser—with <strong>15 GB</strong> of free cloud storage and automatic saving (<code>&#10003; Saved to Drive</code>):
+      </p>
+      <ul class="clean" style="margin-bottom:0;">
+        <li><strong>Google Drive:</strong> Your online filing cabinet where all your folders and uploads live—featuring <em>My Drive</em> (your main cabinet), <em>Shared with me</em> (files others shared with you), <em>Starred</em> (your pinned <strong>Favorites</strong> shelf—starts empty until you star important items for 1-click access), and 30-day <em>Trash</em>.</li>
+        <li><strong>Google Docs:</strong> Write letters, resumes, and reports (like Microsoft Word).</li>
+        <li><strong>Google Sheets:</strong> Build budgets, tables, and attendance lists with formulas like <code>=SUM()</code> (like Excel).</li>
+        <li><strong>Google Slides:</strong> Create visual presentations and slideshows (like PowerPoint).</li>
+        <li><strong>Google Calendar &amp; Meet:</strong> Schedule reminders and join video meetings in 1 click.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Step-by-Step Visual Guide</h2>
+      <p style="margin-top:0;font-size:14.5px;">Switch between <strong>Organizing Google Drive</strong> and <strong>Docs, Sheets, Slides &amp; Meet</strong> below. <strong>Click any screen</strong> to enlarge it and step through the full sequence.</p>
+
+      <div class="topic-tabs" role="tablist" aria-label="Choose Google Drive or Workspace topic">
+        <button class="topic-tab active" type="button" role="tab" aria-selected="true" data-topic="drive">
+          Part A: Organizing Google Drive <span class="tab-count">36 steps</span>
+        </button>
+        <button class="topic-tab" type="button" role="tab" aria-selected="false" data-topic="workspace">
+          Part B: Docs, Sheets, Slides &amp; Meet <span class="tab-count">40 steps</span>
+        </button>
+      </div>
+
+      <div id="panel-drive" class="topic-panel active" role="tabpanel">
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="annotated_gdrive/01_annotated.jpg" alt="Step 1: Open Google Drive" />
+            <div class="shot-title">Step 1: Open Google Drive</div>
+            <p class="shot-desc">Two easy ways to open Drive in Chrome: type <code>drive.google.com</code> in the address bar, or click the <strong>9-dot Google Apps</strong> icon in the top-right and select <strong>Drive</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/02_annotated.jpg" alt="Step 2: Inside My Drive" />
+            <div class="shot-title">Step 2: Explore My Drive</div>
+            <p class="shot-desc">Notice the red highlight on <strong>My Drive</strong> on the left and at the top—this is your main storage home. Below it are filter chips (<strong>Type</strong>, <strong>People</strong>, <strong>Modified</strong>, <strong>Source</strong>) and the <strong>Sort</strong> control on the right.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/03_annotated.jpg" alt="Step 3: Filter by Type" />
+            <div class="shot-title">Step 3: Filter by Type</div>
+            <p class="shot-desc">In <strong>My Drive</strong>, click <strong>Type</strong> to filter your view to only <strong>Folders</strong>, <strong>Documents</strong>, <strong>Spreadsheets</strong>, <strong>Presentations</strong>, <strong>PDFs</strong>, or <strong>Photos &amp; images</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/04_annotated.jpg" alt="Step 4: Filter by People" />
+            <div class="shot-title">Step 4: Filter by People</div>
+            <p class="shot-desc">Click <strong>People</strong> and pick or search for a person&rsquo;s name or email to immediately see only the files they shared with you or you shared with them.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/05_annotated.jpg" alt="Step 5: Filter by Modified Date" />
+            <div class="shot-title">Step 5: Filter by Modified Date</div>
+            <p class="shot-desc">Click <strong>Modified</strong> to view files changed <strong>Today</strong>, in the <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, or inside a <strong>Custom date range</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/06_annotated.jpg" alt="Step 6: Filter by Source or Click + New" />
+            <div class="shot-title">Step 6: Filter Source &amp; Find + New</div>
+            <p class="shot-desc">Use <strong>Source</strong> to check files from <strong>Gmail</strong> or <strong>Meet</strong>. Next, look at the <strong>+ New</strong> button in the top-left—that is where you create folders and upload files.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/07_annotated.jpg" alt="Step 7: Click New folder" />
+            <div class="shot-title">Step 7: Click + New &rarr; New folder</div>
+            <p class="shot-desc">Click <strong>+ New</strong> in the top-left to open the creation menu, then click <strong>New folder</strong> at the top of the list.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/08_annotated.jpg" alt="Step 8: Name Your Folder and Create" />
+            <div class="shot-title">Step 8: Name Your Folder &amp; Create</div>
+            <p class="shot-desc">Type a clear folder name (here we used <code>Example folder</code>—use any name that fits your files) and click <strong>Create</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/09_annotated.jpg" alt="Step 9: Open Folder and Right-Click" />
+            <div class="shot-title">Step 9: Open Folder &amp; Right-Click</div>
+            <p class="shot-desc">Double-click your new folder so you see <strong>My Drive &gt; Example folder</strong> at the top. Right-click anywhere in the empty area to choose <strong>File upload</strong> or <strong>Folder upload</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/10_annotated.jpg" alt="Step 10: Select File and Click Open" />
+            <div class="shot-title">Step 10: Select a File &amp; Click Open</div>
+            <p class="shot-desc">Choose <strong>File upload</strong>, select a file on your computer (like <code>CCISLOGO</code>), and click <strong>Open</strong> to upload it into your folder.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/11_annotated.jpg" alt="Step 11: Upload Complete" />
+            <div class="shot-title">Step 11: File Upload Complete</div>
+            <p class="shot-desc">Wait for <strong>1 upload complete</strong> in the bottom-right corner. You will now see <code>CCISLOGO.png</code> inside <strong>My Drive &gt; Example folder</strong>. Double-click it to preview.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/12_annotated.jpg" alt="Step 12: Preview Uploaded File" />
+            <div class="shot-title">Step 12: Preview Your Uploaded File</div>
+            <p class="shot-desc">Your uploaded image opens cleanly in Google Drive so you can inspect or share it anytime. Click <strong>&times;</strong> in the top-left to return to the folder.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/13_annotated.jpg" alt="Step 13: Choose a Folder to Upload" />
+            <div class="shot-title">Step 13: Upload a Whole Folder</div>
+            <p class="shot-desc">To upload an entire folder of files at once, choose <strong>Folder upload</strong>, select the folder on your computer, and click <strong>Upload</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/14_annotated.jpg" alt="Step 14: Folder Uploaded Alongside File" />
+            <div class="shot-title">Step 14: Uploaded Folder Appears</div>
+            <p class="shot-desc">Google Drive uploads the whole folder and all its contents together, placing the new folder inside <strong>My Drive &gt; Example folder</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/15_annotated.jpg" alt="Step 15: Open Uploaded Folder" />
+            <div class="shot-title">Step 15: Open the Uploaded Folder</div>
+            <p class="shot-desc">Double-click the uploaded folder to verify you are inside it (check the top path) and confirm all files finished uploading.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/16_annotated.jpg" alt="Step 16: Click the Three-Dot Menu" />
+            <div class="shot-title">Step 16: Open the 3-Dot Menu (⋮)</div>
+            <p class="shot-desc">Back in <strong>My Drive &gt; Example folder</strong>, click the <strong>⋮</strong> button on any folder or file to see actions like <strong>Download</strong>, <strong>Rename</strong>, <strong>Share</strong>, <strong>Organize</strong>, and <strong>Move to trash</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/17_annotated.jpg" alt="Step 17: Organize and Move File" />
+            <div class="shot-title">Step 17: Click Organize &rarr; Move</div>
+            <p class="shot-desc">To move <code>CCISLOGO.png</code> into a folder, click its <strong>⋮</strong> icon, hover over <strong>Organize</strong>, and click <strong>Move</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/18_annotated.jpg" alt="Step 18: Pick Destination Folder" />
+            <div class="shot-title">Step 18: Choose Where to Move It</div>
+            <p class="shot-desc">Select the destination folder and click <strong>Move</strong>. If you do not see the folder you want under <em>Suggested</em>, click <strong>All locations</strong> at the top to browse all folders.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/19_annotated.jpg" alt="Step 19: File Moved Inside Target Folder" />
+            <div class="shot-title">Step 19: Verify File Inside New Folder</div>
+            <p class="shot-desc">Open the destination folder and scroll down—you will see <code>CCISLOGO.png</code> safely inside it.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/20_annotated.jpg" alt="Step 20: Open Moved File to Confirm" />
+            <div class="shot-title">Step 20: Confirm the Moved File Opens</div>
+            <p class="shot-desc">Double-click the moved file to confirm it opens normally from its new location, then click <strong>&times;</strong> to go back.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/21_annotated.jpg" alt="Step 21: Change Folder Color" />
+            <div class="shot-title">Step 21: Change a Folder&rsquo;s Color</div>
+            <p class="shot-desc">Notice <code>CCISLOGO.png</code> is no longer outside in the main list. To color-code a folder, click its <strong>⋮</strong> &rarr; <strong>Organize</strong> and pick a color (here we chose <strong>Blue</strong>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/22_annotated.jpg" alt="Step 22: Color-Code Multiple Folders" />
+            <div class="shot-title">Step 22: Color-Code More Folders</div>
+            <p class="shot-desc">Create extra folders (like a red folder and a yellow folder) and assign distinct colors via <strong>Organize &rarr; Folder color</strong> so categories stand out at a glance.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/23_annotated.jpg" alt="Step 23: Add Folder to Starred" />
+            <div class="shot-title">Step 23: Pin Important Folders to Starred</div>
+            <p class="shot-desc">Want instant access without digging through folders? Click <strong>⋮ &rarr; Organize &rarr; Add to starred</strong> to bookmark your folder under <strong>Starred</strong> on the left.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/24_annotated.jpg" alt="Step 24: View in Starred" />
+            <div class="shot-title">Step 24: Open Quickly from Starred</div>
+            <p class="shot-desc">Click <strong>Starred</strong> in the left sidebar—now your starred folder appears right away (with a star icon ★) so you never lose important work.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/25_annotated.jpg" alt="Step 25: Share or Copy Link" />
+            <div class="shot-title">Step 25: Share or Copy Link</div>
+            <p class="shot-desc">Back in <strong>My Drive &gt; Example folder</strong>, click <strong>⋮ &rarr; Share</strong>. Choose <strong>Copy link</strong> to paste a link into Messenger or chat, or click <strong>Share</strong> to invite by email.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/26_annotated.jpg" alt="Step 26: Invite by Email and Set Role" />
+            <div class="shot-title">Step 26: Enter Email, Pick Role &amp; Send</div>
+            <p class="shot-desc">Type the receiver&rsquo;s Gmail address, set their permission (<strong>Viewer</strong> = read only, <strong>Commenter</strong> = can comment, <strong>Editor</strong> = can add/edit files), keep <strong>Notify people</strong> checked, and click <strong>Send</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/27_annotated.jpg" alt="Step 27: Check Receiver Gmail Inbox" />
+            <div class="shot-title">Step 27: Receiver Sees Email Notification</div>
+            <p class="shot-desc">When your teammate opens their Gmail inbox, they will receive a notification email showing that you shared the folder with them.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/28_annotated.jpg" alt="Step 28: Open Shared Folder from Email" />
+            <div class="shot-title">Step 28: Click Open Inside the Email</div>
+            <p class="shot-desc">Open the invitation email and click the blue <strong>Open</strong> button to jump straight into the shared folder.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/29_annotated.jpg" alt="Step 29: View Files in Shared with me" />
+            <div class="shot-title">Step 29: Opened Under &ldquo;Shared with me&rdquo;</div>
+            <p class="shot-desc">The folder opens under <strong>Shared with me</strong>, displaying all the same files and images inside.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/30_annotated.jpg" alt="Step 30: Add Shortcut to My Drive" />
+            <div class="shot-title">Step 30: Add a Shortcut to Your Own Drive</div>
+            <p class="shot-desc">In <strong>Shared with me</strong> on the left, files live inside someone else&rsquo;s Drive. Click <strong>⋮ &rarr; Organize &rarr; Add shortcut</strong> to place a quick link inside <strong>My Drive</strong> without duplicating files.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/31_annotated.jpg" alt="Step 31: Pick All Locations and Add" />
+            <div class="shot-title">Step 31: Click All Locations &rarr; My Drive &rarr; Add</div>
+            <p class="shot-desc">Click <strong>All locations</strong> if your folder is not shown under Suggested, choose <strong>My Drive</strong> (or a subfolder), and click <strong>Add</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/32_annotated.jpg" alt="Step 32: Shortcut Appears in My Drive" />
+            <div class="shot-title">Step 32: Access Shortcut Inside My Drive</div>
+            <p class="shot-desc">Go to <strong>My Drive</strong> on the left—you will now see the folder with a small shortcut arrow icon on it, making it easy to open anytime without searching <em>Shared with me</em>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/33_annotated.jpg" alt="Step 33: Move Item to Trash" />
+            <div class="shot-title">Step 33: Delete with Move to Trash</div>
+            <p class="shot-desc">Need to remove a shortcut or file? Click its <strong>⋮</strong> menu and choose <strong>Move to trash</strong> at the bottom.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/34_annotated.jpg" alt="Step 34: Removed from My Drive" />
+            <div class="shot-title">Step 34: Item Moved to Trash</div>
+            <p class="shot-desc">In <strong>My Drive</strong>, the item disappears from the list and a confirmation banner appears at the bottom-left (with a quick <strong>Undo</strong> option).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/35_annotated.jpg" alt="Step 35: Restore from Trash" />
+            <div class="shot-title">Step 35: Open Trash &amp; Restore</div>
+            <p class="shot-desc">Deleted something by mistake? Click <strong>Trash</strong> in the left sidebar (items stay for 30 days), click <strong>⋮</strong> on the item, and choose <strong>Restore</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_gdrive/36_annotated.jpg" alt="Step 36: Restored Back to My Drive" />
+            <div class="shot-title">Step 36: Safely Restored to My Drive</div>
+            <p class="shot-desc">Return to <strong>My Drive</strong> on the left—your folder or shortcut is back right where it was before.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-workspace" class="topic-panel" role="tabpanel">
+        <h3>A. Google Docs — Writing &amp; Formatting Step-by-Step (Steps 1&ndash;29)</h3>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--muted);"><strong>What it is for:</strong> Google Docs works like an online notebook or Microsoft Word—ideal for resumes, letters, essays, and weekly reports.</p>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="annotated_docs/01_annotated.jpg" alt="Step 1: Open Google Drive and click + New" />
+            <div class="shot-title">Step 1: Open Drive &amp; Click + New</div>
+            <p class="shot-desc">Open Google Drive (<code>drive.google.com</code>) and click the <strong>+ New</strong> button at the top-left.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/02_annotated.jpg" alt="Step 2: Click Google Docs from the + New menu" />
+            <div class="shot-title">Step 2: Click Google Docs</div>
+            <p class="shot-desc">When the menu opens, click <strong>Google Docs</strong> to start a new blank document.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/03_annotated.jpg" alt="Step 3: Blank Google Doc opens" />
+            <div class="shot-title">Step 3: Blank Document Opens</div>
+            <p class="shot-desc">A clean white page opens! Click <code>Untitled document</code> at the top-left to give your file a clear name (for example, <code>Example Docs</code>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/04_annotated.jpg" alt="Step 4: Choose your text style" />
+            <div class="shot-title">Step 4: Choose Your Text Style</div>
+            <p class="shot-desc">Click <strong>Normal text &#9662;</strong> to switch between <em>Normal text</em>, <em>Title</em>, <em>Subtitle</em>, <em>Heading 1</em>, <em>Heading 2</em>, and <em>Heading 3</em>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/05_annotated.jpg" alt="Step 5: Compare text styles on your page" />
+            <div class="shot-title">Step 5: See Style Differences</div>
+            <p class="shot-desc">Notice how <strong>Title</strong>, <strong>Subtitle</strong>, and <strong>Headings 1&ndash;3</strong> create clear sizes and automatically build a clickable outline on the left!</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/06_annotated.jpg" alt="Step 6: Choose a professional font like Arial" />
+            <div class="shot-title">Step 6: Pick a Professional Font</div>
+            <p class="shot-desc">Click the font menu (<strong>Arial &#9662;</strong>) to browse fonts. For school or work documents, pick <strong>Arial</strong> (or <strong>Roboto</strong>, <strong>Georgia</strong>, <strong>Times New Roman</strong>, <strong>Calibri</strong>) instead of playful styles.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/07_annotated.jpg" alt="Step 7: Highlight text and click font size" />
+            <div class="shot-title">Step 7: Select Text &amp; Pick Font Size</div>
+            <p class="shot-desc"><strong>Long-press left-click and drag</strong> across the text you want to resize, then click the font size box (or <strong>&minus;</strong> / <strong>+</strong>) to make it bigger or smaller.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/08_annotated.jpg" alt="Step 8: Font size updated to 26" />
+            <div class="shot-title">Step 8: Font Size Updated</div>
+            <p class="shot-desc">The selected text immediately changes to your chosen size (here, <code>26</code>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/09_annotated.jpg" alt="Step 9: Click Bold (B)" />
+            <div class="shot-title">Step 9: Make Text Bold (<code>B</code>)</div>
+            <p class="shot-desc">With your text highlighted, click <strong>B</strong> (or press <code>Ctrl + B</code>) to make words thick and stand out.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/10_annotated.jpg" alt="Step 10: Click Italic (I)" />
+            <div class="shot-title">Step 10: Make Text Italic (<code>I</code>)</div>
+            <p class="shot-desc">Click <strong>I</strong> (or press <code>Ctrl + I</code>) to slant text slightly for emphasis or titles.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/11_annotated.jpg" alt="Step 11: Click Underline (U)" />
+            <div class="shot-title">Step 11: Underline Text (<code>U</code>)</div>
+            <p class="shot-desc">Click <strong>U</strong> (or press <code>Ctrl + U</code>) to add a line underneath your selected words.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/12_annotated.jpg" alt="Step 12: Open Text color and choose Red" />
+            <div class="shot-title">Step 12: Choose Text Color (<code>A</code>)</div>
+            <p class="shot-desc">Click the underlined <strong>A</strong> icon on the toolbar and click any color swatch (for example, <strong>Red</strong>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/13_annotated.jpg" alt="Step 13: Text changed to red color" />
+            <div class="shot-title">Step 13: Text Color Applied</div>
+            <p class="shot-desc">Your highlighted text turns <strong>Red</strong> right away.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/14_annotated.jpg" alt="Step 14: Highlight text color with marker icon" />
+            <div class="shot-title">Step 14: Highlight Text Background</div>
+            <p class="shot-desc">Click the <strong>Highlight color</strong> marker icon next to <em>A</em> and pick a color (like yellow/orange) to mark important lines like a highlighter pen.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/15_annotated.jpg" alt="Step 15: Click Insert image and Upload from computer" />
+            <div class="shot-title">Step 15: Insert Image &rarr; Upload</div>
+            <p class="shot-desc">Click the <strong>Insert image</strong> icon on the toolbar to see options (<em>Computer, Web, Drive, Photos, Camera, URL</em>), then choose <strong>Upload from computer</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/16_annotated.jpg" alt="Step 16: Select CCISLOGO file and click Open" />
+            <div class="shot-title">Step 16: Select Image File &amp; Open</div>
+            <p class="shot-desc">Browse your Windows folder, click your image file (e.g., <code>CCISLOGO</code>), and click <strong>Open</strong>.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/17_annotated.jpg" alt="Step 17: CCISLOGO appears in document" />
+            <div class="shot-title">Step 17: Image Added to Document</div>
+            <p class="shot-desc">Your picture appears right inside the page! Click it anytime to drag its corner handles and resize it.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/18_annotated.jpg" alt="Step 18: Align and indent - Left align" />
+            <div class="shot-title">Step 18: Align &mdash; Left Align</div>
+            <p class="shot-desc">Click the <strong>Align &amp; indent</strong> icon and pick the first icon (<strong>Left align</strong>) to line everything up cleanly on the left.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/19_annotated.jpg" alt="Step 19: Align - Center align" />
+            <div class="shot-title">Step 19: Align &mdash; Center Align</div>
+            <p class="shot-desc">Pick the second icon (<strong>Center align</strong>) to center titles, headings, or logos in the middle of the page.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/20_annotated.jpg" alt="Step 20: Align - Right align" />
+            <div class="shot-title">Step 20: Align &mdash; Right Align</div>
+            <p class="shot-desc">Pick the third icon (<strong>Right align</strong>) to push dates, headers, or signatures to the right side.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/21_annotated.jpg" alt="Step 21: Align - Justify" />
+            <div class="shot-title">Step 21: Align &mdash; Justify</div>
+            <p class="shot-desc">Pick the fourth icon (<strong>Justify</strong>) to give long paragraphs neat, straight edges on both left and right sides.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/22_annotated.jpg" alt="Step 22: Line and paragraph spacing - choose Double" />
+            <div class="shot-title">Step 22: Line &amp; Paragraph Spacing</div>
+            <p class="shot-desc">Click the <strong>Line &amp; paragraph spacing</strong> icon (arrows beside lines) and pick <strong>Double</strong> (or <code>1.15</code> / <code>1.5</code>) to give lines more breathing room.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/23_annotated.jpg" alt="Step 23: Double spacing applied" />
+            <div class="shot-title">Step 23: Double Spacing Applied</div>
+            <p class="shot-desc">A checkmark appears next to <strong>Double</strong> and the space between every line doubles cleanly.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/24_annotated.jpg" alt="Step 24: Create a Checklist" />
+            <div class="shot-title">Step 24: Create a Checklist</div>
+            <p class="shot-desc">Click the <strong>Checklist</strong> icon to add clickable checkboxes—great for to-do lists you can tick off as completed.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/25_annotated.jpg" alt="Step 25: Create a Bulleted list" />
+            <div class="shot-title">Step 25: Create a Bulleted List</div>
+            <p class="shot-desc">Click the <strong>Bulleted list</strong> icon to turn lines into clean dot bullets when order does not matter.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/26_annotated.jpg" alt="Step 26: Create a Numbered list" />
+            <div class="shot-title">Step 26: Create a Numbered List</div>
+            <p class="shot-desc">Click the <strong>Numbered list</strong> icon for <code>1, 2, 3</code> ordered steps or instructions.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/27_annotated.jpg" alt="Step 27: Confirm Saved to Drive and close tab" />
+            <div class="shot-title">Step 27: Auto-Saved &rarr; Close Tab</div>
+            <p class="shot-desc">Look for the cloud checkmark (<strong>Saved to Drive</strong>) at the top—there is no Save button! You can safely close the browser tab (<strong>&times;</strong>).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/28_annotated.jpg" alt="Step 28: Check Google Drive to confirm saved file" />
+            <div class="shot-title">Step 28: Check Your Drive (Saved!)</div>
+            <p class="shot-desc">Back in Google Drive (<strong>Home</strong> or <strong>My Drive</strong>), you can see <code>Example Docs</code> saved automatically right at the top.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_docs/29_annotated.jpg" alt="Step 29: Re-open your saved document" />
+            <div class="shot-title">Step 29: Re-Open Anytime</div>
+            <p class="shot-desc">Double-click your file in Drive anytime to pick up right where you left off—nothing is lost!</p>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>Suggested Professional Fonts for School &amp; Work:</strong> Stick to clean, easy-to-read fonts like <strong>Arial</strong> (default), <strong>Roboto</strong>, <strong>Calibri</strong>, <strong>Georgia</strong>, or <strong>Times New Roman</strong> (size <code>11</code> or <code>12</code> for body text). Save decorative fonts like <em>Comic Sans</em> or <em>Lobster</em> only for fun posters or invitations.
+        </div>
+
+        <h3 style="margin-top:24px;">B. Google Sheets — Making Tables &amp; Budgets (Steps 30&ndash;34)</h3>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--muted);"><strong>What it is for:</strong> Google Sheets is a grid of boxes (like Microsoft Excel)—ideal for monthly budgets, attendance lists, and automatic totals.</p>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="annotated_workspace/06_sheets_open_new.svg" alt="Step 30: Open a blank Google Sheet from My Drive" />
+            <div class="shot-title">Step 30: Open a Blank Google Sheet</div>
+            <p class="shot-desc">Go back to <strong>My Drive</strong>, click <strong>+ New</strong> &rarr; <strong>Google Sheets</strong> to create an empty spreadsheet grid.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/07_sheets_rename_blank.svg" alt="Step 31: Name your blank spreadsheet" />
+            <div class="shot-title">Step 31: Name Your Blank Spreadsheet</div>
+            <p class="shot-desc">Click <code>Untitled spreadsheet</code> at the top-left and rename it (e.g., <code>2026-Monthly-Budget</code>). Letters across the top (<code>A, B, C</code>) are columns; numbers on the left (<code>1, 2, 3</code>) are rows.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/08_sheets_headers.svg" alt="Step 32: Type table headers in Row 1" />
+            <div class="shot-title">Step 32: Type Headers in Row 1</div>
+            <p class="shot-desc">Click cell <code>A1</code> and type <code>Item</code>, press <strong>Tab</strong> to move to <code>B1</code> and type <code>Cost</code>, then <code>C1</code> for <code>Notes</code>. Bold Row 1 and pick a light <strong>Fill color</strong> so headers stand out.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/09_sheets_enter_numbers.svg" alt="Step 33: Enter items and plain numbers" />
+            <div class="shot-title">Step 33: Enter Items &amp; Plain Numbers</div>
+            <p class="shot-desc">Fill rows <code>2&ndash;4</code> with your items and numbers (type plain numbers like <code>500</code> without words like <code>pesos</code> so formulas can calculate them).</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/10_sheets_sum_chart.svg" alt="Step 34: Auto-add with =SUM() and insert a chart" />
+            <div class="shot-title">Step 34: Auto-Add with <code>=SUM()</code> &amp; Chart</div>
+            <p class="shot-desc">Click cell <code>B5</code> below your numbers, type <code>=SUM(B2:B4)</code>, and press <strong>Enter</strong> to total automatically. Highlight the table and click <strong>Insert &rarr; Chart</strong> to add a graph.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px;">C. Google Slides — Making Presentations (Steps 35&ndash;38)</h3>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--muted);"><strong>What it is for:</strong> Google Slides works like PowerPoint—ideal for presenting reports, school projects, or photos on screen.</p>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="annotated_workspace/11_slides_open_new.svg" alt="Step 35: Open a blank Google Slides deck" />
+            <div class="shot-title">Step 35: Open a Blank Slides Deck</div>
+            <p class="shot-desc">Inside <strong>My Drive</strong>, click <strong>+ New</strong> &rarr; <strong>Google Slides</strong> to start with a blank presentation.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/12_slides_name_theme.svg" alt="Step 36: Name your presentation and choose a Theme" />
+            <div class="shot-title">Step 36: Name File &amp; Pick a Theme</div>
+            <p class="shot-desc">Rename <code>Untitled presentation</code> at the top-left, then click a clean design in the <strong>Themes</strong> panel on the right.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/13_slides_fill_add.svg" alt="Step 37: Fill Slide 1, add Slide 2, and insert images" />
+            <div class="shot-title">Step 37: Type Text, Add Slide &amp; Image</div>
+            <p class="shot-desc">Fill Slide 1's title box, then click <strong>+ New slide</strong> (top-left) to add Slide 2. Keep only 3&ndash;5 short bullets per slide and use <strong>Insert &rarr; Image</strong> for photos.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/14_slides_slideshow.svg" alt="Step 38: Click Slideshow to present full-screen" />
+            <div class="shot-title">Step 38: Present Full-Screen (Slideshow)</div>
+            <p class="shot-desc">Click <strong>Slideshow</strong> in the top-right to display your slides full-screen. Use arrow keys to advance and press <strong>Esc</strong> to exit.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px;">D. Sharing, Exporting &amp; Online Meetings (Steps 39&ndash;40)</h3>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--muted);"><strong>What it is for:</strong> Share live files with teammates, download fixed PDFs for submission, or schedule video calls with one link.</p>
+        <div class="shot-grid">
+          <div class="shot-card">
+            <img src="annotated_workspace/15_share_export_pdf.svg" alt="Step 39: Share live or download as PDF" />
+            <div class="shot-title">Step 39: Share Live or Download PDF</div>
+            <p class="shot-desc">Click the blue <strong>Share</strong> pill (top-right) to invite people as <em>Viewer</em>, <em>Commenter</em>, or <em>Editor</em>—or click <strong>File &rarr; Download &rarr; PDF Document (.pdf)</strong> for a fixed copy.</p>
+          </div>
+          <div class="shot-card">
+            <img src="annotated_workspace/16_meet_calendar_bonus.svg" alt="Step 40: Schedule in Google Calendar and join Google Meet" />
+            <div class="shot-title">Step 40: Calendar &amp; Google Meet</div>
+            <p class="shot-desc">On <code>calendar.google.com</code>, click a date to create an event, add guests, and click <strong>Add Google Meet video conferencing</strong> for an instant video call link.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Practical Examples: Folder Layout, Naming &amp; Formulas</h2>
+      <p style="margin-top:0;font-size:14.5px;">A clean Drive structure paired with clear file names keeps every Doc, Sheet, and Slide easy to find:</p>
+      <div class="folder-tree">
+        My Drive/<br />
+        ├── 📁 01 Work &amp; Resume &nbsp;&nbsp;(Blue) → <code>2026-Resume-JuanDelaCruz.pdf</code><br />
+        ├── 📁 02 School &amp; Training (Green) → <code>2026-03-Weekly-Report.gdoc</code><br />
+        ├── 📁 03 Budgets &amp; Lists &nbsp;(Amber) → <code>2026-Monthly-Budget.gsheet</code><br />
+        └── 📁 04 Shared Shortcuts &nbsp;(Gray) &nbsp;→ 🔗 <code>Team Guidelines 2026</code>
+      </div>
+
+      <h3>Choosing the Right Workspace Tool</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>If You Need To...</th>
+            <th>Use This Tool</th>
+            <th>Practical Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Write a resume, letter, or weekly report</td>
+            <td><strong>Google Docs</strong></td>
+            <td>Use <strong>Heading 1</strong> for titles, bullet lists for tasks, and export as <code>PDF (.pdf)</code> before emailing.</td>
+          </tr>
+          <tr>
+            <td>Track expenses, grades, or attendance</td>
+            <td><strong>Google Sheets</strong></td>
+            <td>Use <code>=SUM(B2:B10)</code> for totals, <code>=AVERAGE(B2:B10)</code> for averages, and <code>=COUNTIF(C2:C10,"Present")</code> to count attendance.</td>
+          </tr>
+          <tr>
+            <td>Present a report or topic to a group</td>
+            <td><strong>Google Slides</strong></td>
+            <td>1 big title + 3&ndash;4 short bullets + 1 clear picture per slide, using a readable font size (20 pt+).</td>
+          </tr>
+          <tr>
+            <td>Hold an online meeting or set reminders</td>
+            <td><strong>Calendar &amp; Meet</strong></td>
+            <td>Send a Calendar invite with a built-in <strong>Google Meet</strong> link so everyone joins at the exact time.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="examples">
+        <div class="box-good">
+          <strong>Smart Beginner Habits</strong><br />
+          &bull; Name files clearly with year + topic (e.g., <code>2026-03-Weekly-Report</code>).<br />
+          &bull; Type plain numbers (like <code>500</code>, not <code>₱500</code> text) in Sheets cells so formulas work.
+        </div>
+        <div class="box-bad">
+          <strong>Messy Habits to Avoid</strong><br />
+          &bull; Leaving files named <code>Untitled document</code> or <code>Document (1).pdf</code>.<br />
+          &bull; Pasting whole paragraphs onto a presentation slide.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Sharing Safely, Mobile Apps &amp; Offline Access</h2>
+      <h3>Choosing the Right Sharing Role</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>What They Can Do</th>
+            <th>Best Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Viewer</strong></td>
+            <td>Can open, read, and download (if allowed), but cannot change anything.</td>
+            <td>Resumes, certificates, finished reports, reference PDFs.</td>
+          </tr>
+          <tr>
+            <td><strong>Commenter</strong></td>
+            <td>Can read and leave suggestion notes without changing original text.</td>
+            <td>Drafts where a teacher, supervisor, or friend gives feedback.</td>
+          </tr>
+          <tr>
+            <td><strong>Editor</strong></td>
+            <td>Can edit text, add files, rename, or move items inside a shared folder.</td>
+            <td>Close teammates actively working together on the same project.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Quick Mobile &amp; Offline Tips</h3>
+      <ol class="clean">
+        <li><strong>On Android / iPhone:</strong> Install the free <strong>Google Drive</strong>, <strong>Docs</strong>, <strong>Sheets</strong>, <strong>Slides</strong>, and <strong>Meet</strong> apps and sign in with your Gmail account. Tap <strong>+</strong> in Drive to upload photos or create files/folders.</li>
+        <li><strong>Working Offline:</strong> Click <strong>⋮ &rarr; Available offline</strong> on important files so you can keep reading and editing without Wi-Fi—edits sync automatically once you reconnect.</li>
+      </ol>
+      <div class="tip">
+        <strong>Compatibility &amp; Privacy Tip:</strong> You can upload Microsoft Office files (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>) into Drive and double-click to edit them directly without buying Office. Before copying a public link, check that <em>General access</em> is set to <strong>Viewer</strong> unless collaborators truly need <strong>Editor</strong> rights.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Troubleshooting &amp; Common Questions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Recommended Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>&ldquo;Where is the Save button?&rdquo;</strong></td>
+            <td>There is none—every edit saves automatically to Google Drive within seconds whenever <code>Saved to Drive</code> appears at the top.</td>
+          </tr>
+          <tr>
+            <td><strong>My &ldquo;Starred&rdquo; tab is empty</strong></td>
+            <td>That's normal at first! <strong>Starred</strong> is your personal Favorites list. Go to <strong>My Drive</strong> (or <strong>Shared with me</strong>), click <strong>⋮ &rarr; Organize &rarr; Add to starred</strong> on any file or folder—your original file stays safely in its folder while appearing in <strong>Starred</strong> for 1-click access. (To remove it later, choose <strong>Organize &rarr; Remove from starred</strong>.)</td>
+          </tr>
+          <tr>
+            <td><strong>I uploaded a file and cannot find it</strong></td>
+            <td>Click <strong>Recent</strong> on the left sidebar of Drive or use the <strong>Search in Drive</strong> bar with the <strong>Type</strong> or <strong>Modified</strong> filter chips.</td>
+          </tr>
+          <tr>
+            <td><strong>I accidentally deleted a file or whole paragraph</strong></td>
+            <td>Inside Docs/Sheets/Slides, press <code>Ctrl + Z</code> or open <strong>File &rarr; Version history</strong>. For deleted files in Drive, open <strong>Trash</strong> within 30 days and click <strong>Restore</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Someone says &ldquo;You need access&rdquo; or &ldquo;View only&rdquo;</strong></td>
+            <td>Click <strong>Share</strong>, add their Gmail directly or adjust <em>General access</em>, and set their role to <strong>Viewer</strong>, <strong>Commenter</strong>, or <strong>Editor</strong> as needed.</td>
+          </tr>
+          <tr>
+            <td><strong>Sheets formula shows <code>#ERROR!</code> or doesn't add</strong></td>
+            <td>Start formulas with <code>=</code> (e.g., <code>=SUM(B2:B4)</code>), make sure cells contain only plain numbers without extra words, and check closing parentheses.</td>
+          </tr>
+          <tr>
+            <td><strong>My 15 GB storage is almost full / &ldquo;Shared with me&rdquo; is messy</strong></td>
+            <td>Empty <strong>Trash</strong> (deleted files still count toward storage until emptied), clear large duplicate videos, and use <strong>Organize &rarr; Add shortcut to Drive</strong> to file shared folders neatly.</td>
+          </tr>
+          <tr>
+            <td><strong>Can't hear or see someone on Google Meet</strong></td>
+            <td>Check the mic and camera buttons at the bottom of Meet (red means muted/off) and click <strong>Allow</strong> if Chrome requests microphone/camera permission.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-panel">
+      <div class="lb-top">
+        <span id="lbCounter" class="lb-counter">Step 1 of 11</span>
+        <button id="lbClose" class="lb-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lb-body">
+        <h3 id="lbTitle" class="lb-title"></h3>
+        <p id="lbDesc" class="lb-desc"></p>
+        <div class="lb-nav">
+          <button id="lbPrev" class="lb-btn" type="button">&larr; Previous Step</button>
+          <button id="lbNext" class="lb-btn primary" type="button">Next Step &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.topic-tab'));
+      const panels = {
+        drive: document.getElementById('panel-drive'),
+        workspace: document.getElementById('panel-workspace'),
+      };
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbDesc = document.getElementById('lbDesc');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      const lbClose = document.getElementById('lbClose');
+      let activeCards = [];
+      let current = 0;
+
+      function setTopic(name) {
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.topic === name;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        Object.keys(panels).forEach((key) => {
+          panels[key].classList.toggle('active', key === name);
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => setTopic(tab.dataset.topic));
+      });
+
+      Object.values(panels).forEach((panel) => {
+        const panelCards = Array.from(panel.querySelectorAll('.shot-card'));
+        panelCards.forEach((card, idx) => {
+          const hint = document.createElement('div');
+          hint.className = 'shot-hint';
+          hint.textContent = 'Click to view larger';
+          card.appendChild(hint);
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', () => openFromPanel(panelCards, idx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFromPanel(panelCards, idx);
+            }
+          });
+        });
+      });
+
+      function openFromPanel(panelCards, idx) {
+        activeCards = panelCards;
+        openAt(idx);
+      }
+
+      function openAt(idx) {
+        current = Math.max(0, Math.min(activeCards.length - 1, idx));
+        const card = activeCards[current];
+        const img = card.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = card.querySelector('.shot-title').textContent;
+        lbDesc.innerHTML = card.querySelector('.shot-desc').innerHTML;
+        lbCounter.textContent = 'Step ' + (current + 1) + ' of ' + activeCards.length;
+        lbPrev.disabled = current === 0;
+        lbNext.disabled = current === activeCards.length - 1;
+        lb.classList.add('open');
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+      }
+
+      lbPrev.addEventListener('click', () => openAt(current - 1));
+      lbNext.addEventListener('click', () => openAt(current + 1));
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft' && current > 0) openAt(current - 1);
+        if (e.key === 'ArrowRight' && current < activeCards.length - 1) openAt(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>

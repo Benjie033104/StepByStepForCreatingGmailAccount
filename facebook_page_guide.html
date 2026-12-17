@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting Up a Facebook Page — Beginner's Visual Guide</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --red: #dc2626;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --border: #dbe4f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      padding: 20px 16px 64px;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .nav-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a73e8, #0f4c9c);
+      color: #fff;
+      padding: 30px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(26, 115, 232, 0.22);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    ol.clean, ul.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+    ol.clean li, ul.clean li {
+      margin-bottom: 9px;
+      font-size: 14.5px;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .examples { grid-template-columns: 1fr; }
+    }
+    .box-good {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .box-bad {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+    .tip {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-soft);
+      color: #0f172a;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .shot-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(26, 115, 232, 0.14);
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      background: #fff;
+    }
+    .shot-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .shot-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .shot-hint {
+      margin-top: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    /* Interactive Step-by-Step Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: min(92vw, 880px);
+      width: 100%;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .lb-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .lb-close {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lb-close:hover { background: #cbd5e1; }
+    .lb-img-wrap {
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      max-height: 62vh;
+      max-width: 100%;
+      width: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .lb-body {
+      padding: 14px 18px 16px;
+    }
+    .lb-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .lb-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .lb-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .lb-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-nav, .shot-hint, .lightbox { display: none !important; }
+      .card { box-shadow: none; }
+      .shot-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="Guide navigation">
+      <a class="nav-pill" href="index.html">1. Creating &amp; Securing Gmail</a>
+      <a class="nav-pill" href="google_drive_guide.html">2. Google Drive &amp; Workspace Tools</a>
+      <a class="nav-pill active" href="facebook_page_guide.html">3. Setting Up a Facebook Page</a>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">Digital Basics &bull; Step-by-Step User Guide</div>
+      <h1>Setting Up a Facebook Page</h1>
+      <p>Clear instructions for creating, branding, configuring contact buttons, switching profiles, and protecting a public Facebook Page for a business, school project, or community.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Overview</h2>
+      <p style="margin-top:0;">
+        A <strong>Facebook Page</strong> is a public storefront or profile for a business, organization, community group, or creator—separate from your <strong>personal Facebook profile</strong>. You create and manage a Page from your personal account, but visitors only see the Page's name, posts, and contact details (never your personal friends list or private posts).
+      </p>
+      <ul class="clean" style="margin-bottom:0;">
+        <li><strong>Unlimited Followers:</strong> Anyone on Facebook can follow your Page without needing a friend request.</li>
+        <li><strong>Action Buttons &amp; Insights:</strong> Add a <em>Send Message</em>, <em>Call Now</em>, or <em>Visit Website</em> button and track how many people view your posts.</li>
+        <li><strong>Easy Profile Switching:</strong> Switch seamlessly between posting as yourself and posting as your Page using the top-right account menu.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Step-by-Step Guide: Creating Your Facebook Page</h2>
+      <p style="margin-top:0;font-size:14.5px;">Follow the highlighted red boxes and arrows below. <strong>Click any screen</strong> to open it larger and step through the full setup.</p>
+      <div class="shot-grid">
+        <div class="shot-card">
+          <img src="annotated_facebook/01_open_create_page.svg" alt="Step 1: Open Pages and click Create new Page" />
+          <div class="shot-title">Step 1: Open Pages &rarr; Create New Page</div>
+          <p class="shot-desc">Sign in to your personal Facebook account, click <strong>Pages</strong> on the left menu &rarr; <strong>+ Create new Page</strong> (or visit <code>facebook.com/pages/create</code>).</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/02_name_category_bio.svg" alt="Step 2: Enter Page Name, Category, and Bio" />
+          <div class="shot-title">Step 2: Enter Name, Category &amp; Bio</div>
+          <p class="shot-desc">Type your <strong>Page name</strong>, pick up to 3 relevant <strong>Categories</strong> (e.g., <em>Bakery</em>, <em>Digital Creator</em>), write a 1-sentence <strong>Bio</strong>, and click <strong>Create Page</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/03_contact_hours.svg" alt="Step 3: Add Contact Info, Location, and Hours" />
+          <div class="shot-title">Step 3: Add Contact, Location &amp; Hours</div>
+          <p class="shot-desc">Fill in your website, phone number, email, address (or service area), and operating hours if applicable, then click <strong>Next</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/04_profile_cover_photo.svg" alt="Step 4: Upload Profile Picture and Cover Photo" />
+          <div class="shot-title">Step 4: Add Profile &amp; Cover Photo</div>
+          <p class="shot-desc">Upload a clear square logo for your <strong>Profile picture</strong> (<code>170&times;170 px</code>+) and a wide banner for your <strong>Cover photo</strong> (<code>820&times;312 px</code>), keeping key text centered.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/05_action_button.svg" alt="Step 5: Set Up Your Action Button" />
+          <div class="shot-title">Step 5: Set Up Your Action Button</div>
+          <p class="shot-desc">Click <strong>Add Action Button</strong> (or <strong>Edit Action Button</strong>) and pick what visitors should do first—such as <strong>Send message</strong>, <strong>Send WhatsApp message</strong>, or <strong>Visit website</strong>—then click <strong>Save</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/06_invite_friends.svg" alt="Step 6: Invite Friends and Finish" />
+          <div class="shot-title">Step 6: Invite Friends &amp; Click Done</div>
+          <p class="shot-desc">Optionally click <strong>Invite friends</strong> to invite interested contacts to follow your new Page, review notification settings, and click <strong>Done</strong>.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/07_switch_profile_page.svg" alt="Step 7: Switch Between Personal Profile and Page" />
+          <div class="shot-title">Step 7: Switch Profile &harr; Page</div>
+          <p class="shot-desc">Click your circular avatar in the top-right corner &rarr; <strong>See all profiles</strong> to switch smoothly between your personal profile and your new Page.</p>
+        </div>
+        <div class="shot-card">
+          <img src="annotated_facebook/08_first_post_security.svg" alt="Step 8: Publish First Post and Manage Access" />
+          <div class="shot-title">Step 8: Welcome Post &amp; Page Security</div>
+          <p class="shot-desc">Write a short welcome post in <em>What's on your mind?</em>, then open <strong>Professional dashboard &rarr; Page access</strong> to add a trusted backup admin and enable 2-Factor Authentication.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Practical Examples: Naming, Bio &amp; Branding</h2>
+      <div class="examples">
+        <div class="box-good">
+          <strong>Clear, Trustworthy Page Setup</strong><br />
+          &bull; <strong>Page Name:</strong> <code>Sunrise Bakery PH</code><br />
+          &bull; <strong>Category:</strong> <code>Bakery &bull; Cafe</code><br />
+          &bull; <strong>Bio:</strong> <em>&ldquo;Freshly baked pandesal, pastries, and custom cakes in Bohol. Message us to order!&rdquo;</em>
+        </div>
+        <div class="box-bad">
+          <strong>Setups to Avoid</strong><br />
+          &bull; <strong>Page Name:</strong> <code>BEST CHEAP CAKE BUY NOW FREE SHIPPING 2026!!</code><br />
+          &bull; <strong>Bio:</strong> Left blank, or filled with broken links.<br />
+          <em>(Keyword-stuffed names look like spam and can trigger Facebook restrictions.)</em>
+        </div>
+      </div>
+
+      <h3>Recommended Visual &amp; Setup Checklist</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Recommended Guideline</th>
+            <th>Why It Matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Profile Picture</strong></td>
+            <td>Square logo (at least <code>170 &times; 170 px</code>) with centered icon/text.</td>
+            <td>Facebook crops it into a circle next to every comment and post.</td>
+          </tr>
+          <tr>
+            <td><strong>Cover Photo</strong></td>
+            <td>Wide banner (<code>820 &times; 312 px</code>) with important text in the middle.</td>
+            <td>Edges get trimmed on phone screens, so centered designs stay readable.</td>
+          </tr>
+          <tr>
+            <td><strong>Action Button</strong></td>
+            <td><strong>Send message</strong> (Messenger) or <strong>Send WhatsApp message</strong>.</td>
+            <td>Gives customers a clear 1-tap way to reach you immediately.</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Username</strong></td>
+            <td>Short handle like <code>@SunriseBakeryPH</code> (under <em>Page setup / Settings</em>).</td>
+            <td>Creates a clean shareable link (<code>facebook.com/SunriseBakeryPH</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Mobile Setup &amp; Protecting Your Page</h2>
+      <h3>Creating or Managing on a Phone (Android / iPhone)</h3>
+      <ol class="clean">
+        <li>Open the <strong>Facebook</strong> app, tap the <strong>&#9776; Menu</strong> icon (top-right on Android, bottom-right on iPhone), tap <strong>Pages</strong> &rarr; <strong>+ Create</strong>, and follow the exact same prompts.</li>
+        <li>For easier messaging, post scheduling, and connecting an <strong>Instagram</strong> business account, install the free <strong>Meta Business Suite</strong> app and sign in with your Facebook account.</li>
+      </ol>
+
+      <h3>Protecting Your Page from Lockouts</h3>
+      <ol class="clean" style="margin-top:10px;">
+        <li><strong>Turn On 2-Factor Authentication (2FA):</strong> Enable 2FA on your personal Facebook account (<em>Settings &amp; privacy &rarr; Settings &rarr; Accounts Center &rarr; Password and security</em>) so hackers cannot hijack your Page through your personal login.</li>
+        <li><strong>Add a Trusted Backup Admin:</strong> Open your Page &rarr; <strong>Professional dashboard &rarr; Page access</strong> &rarr; <strong>People with Facebook access</strong> to assign a trusted co-owner or team member—if one personal account gets locked, your Page is still safe.</li>
+      </ol>
+      <div class="tip">
+        <strong>Scam Warning:</strong> Beware of fake messages or emails claiming <em>&ldquo;Your Page will be deleted in 24 hours, click here to appeal.&rdquo;</em> Always check real Page notifications inside <strong>Professional dashboard &rarr; Page status</strong> instead of clicking unknown links.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Troubleshooting &amp; Common Questions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Recommended Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>&ldquo;You have created too many pages&rdquo; or new Page restricted</strong></td>
+            <td>Avoid creating multiple Pages in one day, complete your <em>About</em> section and original photos first, and space out friend invites instead of inviting hundreds of people immediately.</td>
+          </tr>
+          <tr>
+            <td><strong>Cannot find the &ldquo;Invite friends&rdquo; button</strong></td>
+            <td>Switch back to your <strong>Personal Profile</strong> using the top-right avatar (&rarr; <em>See all profiles</em>), visit your Page, click the <strong>&hellip;</strong> button under the cover photo, and select <strong>Invite friends</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cover photo text looks cut off on phones</strong></td>
+            <td>Leave blank margin space along the left, right, and bottom edges of your banner image, keeping your logo and headline centered.</td>
+          </tr>
+          <tr>
+            <td><strong>Action button gives an error or won't save</strong></td>
+            <td>Check that website links start with <code>https://</code>, confirm phone numbers include the country code (such as <code>+63</code>), or clear/re-add the button from <strong>&hellip; &rarr; Edit Action Button</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Accidentally commented as myself instead of my Page</strong></td>
+            <td>Look at the small circular avatar in the top-right (or beside the comment box) and switch it to your Page profile before replying or posting.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-panel">
+      <div class="lb-top">
+        <span id="lbCounter" class="lb-counter">Step 1 of 8</span>
+        <button id="lbClose" class="lb-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lb-body">
+        <h3 id="lbTitle" class="lb-title"></h3>
+        <p id="lbDesc" class="lb-desc"></p>
+        <div class="lb-nav">
+          <button id="lbPrev" class="lb-btn" type="button">&larr; Previous Step</button>
+          <button id="lbNext" class="lb-btn primary" type="button">Next Step &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.shot-card'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbDesc = document.getElementById('lbDesc');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      const lbClose = document.getElementById('lbClose');
+      let current = 0;
+
+      cards.forEach((card, idx) => {
+        const hint = document.createElement('div');
+        hint.className = 'shot-hint';
+        hint.textContent = 'Click to view larger';
+        card.appendChild(hint);
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('click', () => openAt(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAt(idx);
+          }
+        });
+      });
+
+      function openAt(idx) {
+        current = Math.max(0, Math.min(cards.length - 1, idx));
+        const card = cards[current];
+        const img = card.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = card.querySelector('.shot-title').textContent;
+        lbDesc.innerHTML = card.querySelector('.shot-desc').innerHTML;
+        lbCounter.textContent = 'Step ' + (current + 1) + ' of ' + cards.length;
+        lbPrev.disabled = current === 0;
+        lbNext.disabled = current === cards.length - 1;
+        lb.classList.add('open');
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+      }
+
+      lbPrev.addEventListener('click', () => openAt(current - 1));
+      lbNext.addEventListener('click', () => openAt(current + 1));
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft' && current > 0) openAt(current - 1);
+        if (e.key === 'ArrowRight' && current < cards.length - 1) openAt(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
